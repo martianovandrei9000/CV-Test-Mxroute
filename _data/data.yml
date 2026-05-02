@@ -1,65 +1,51 @@
-name: AT_LEAST_ONE
-name-in-cyrillic : AT_LEAST_ONE
+name: Example Applicant
+name-in-cyrillic: Иван Иванов
 
 stopwords:
-  personal-stopwords: LIST | AI_DERIVED
-  universal-stopwords: ["наставник", "ментор", "репетитор",  "школа", "школу", "преподаватель", "автор", "стажёр", "стажер", "intern", "интерн",  "продажи", "продажам", "продвижению",  "торговых"]
-
-preferences:
-
-  interested-to-work-remotely : AT_LEAST_ONE
-  interested-to-work-in-office : AT_LEAST_ONE
-  interested-to-work-in-hybrid-office-and-remote : AI_DERIVED
-  
-  interested-to-work-as-private-contractor: DEFAULT:unspecified
-  interested-to-work-as-individual-enterpreneur: DEFAULT:unspecified
-  
-  interested-to-work-fulltime : DEFAULT:yes
-  interested-to-work-parttime : DEFAULT:yes
-  agree-to-solve-test-task : DEFAULT:no
-  willing-to-relocate : DEFAULT:no
-  can-relocate : DEFAULT:no
-  agree-to-work-from-russia-territory: DEFAULT:no
-  agree-to-work-outside-of-russia-territory: DEFAULT:yes
-  desired-salary: DEFAULT:unspecified
-  available-for-business-trips: DEFAULT:no
-  applicant-timezone: DEFAULT:unspecified
-  applicant-location: DEFAULT:unspecified
-
-contact:
-  github: FILLED_NEXT_STEP
-  telegram: FILLED_NEXT_STEP
-  linkedin: FILLED_NEXT_STEP
-  email: FILLED_NEXT_STEP
-  phone: FILLED_NEXT_STEP
-  online: FILLED_NEXT_STEP
-  calendar: FILLED_NEXT_STEP
-  print: FILLED_NEXT_STEP 
+  # personal-stopwords: per-user, fully editable via /blacklist.
+  # universal-stopwords: deploy-time baseline copied into the user's CV YAML.
+  # Words formerly here that belonged to the four DNA-level groups
+  # (Госсектор, Преподаватели, Спам, Доставка) have been moved out — they
+  # are now enforced platform-wide via stopword_groups.is_absolute = TRUE
+  # and applied independently of any user YAML or env var. See
+  # docs/company-values.md and docs/stopword-filtering.md. What remains
+  # below is the unpaid-work / starter-only baseline, which IS user-visible
+  # and user-removable.
+  personal-stopwords: []
+  universal-stopwords: ["intern", "revenue share", "unpaid", "equity only", "за процент", "доля от прибыли", "доля от выручки", "процент с продаж", "интерн", "сотрудничество", "стажер", "стажёр"]
 
 hardskills:
   skill:
-    - LIST_NEWLINE
+    - Python, Go, TypeScript
+    - Docker, Kubernetes, Terraform, Ansible
+    - PostgreSQL, Redis
+    - AWS, GCP
+    - Git, REST APIs, CI/CD
 
 softskills:
   skill:
-    - LIST_NEWLINE | AI_DERIVED
+    - Системное мышление и аналитический подход
+    - Автономность в условиях неопределённости
+    - Кросс-командное взаимодействие
 
 languages:
-  - idiom: LIST_NEWLINE | AI_DERIVED
-
-education:
-  - degree: LIST_BLOCK | GROUP | DEFAULT:unspecified
-    time: 
-    university: 
+  - idiom: Russian - Native
+  - idiom: English - B2 (CEFR)
 
 bio: |
-  AI_DERIVED
+  Short professional bio. Overwritten by the enricher for each client.
 
 experience:
-  - role: LIST_BLOCK | GROUP | DEFAULT:unspecified
-    time: 
-    company: 
-    details: 
+  - role: Senior Engineer
+    time: 2023 – Present
+    company: Example Corp
+    details:
     details-list:
-      - 
-      -
+      - Key achievement #1 with concrete impact.
+      - Key achievement #2 with concrete impact.
+      - Technologies used.
+
+contact:
+  telegram: ''
+  email: ''
+  phone: ''

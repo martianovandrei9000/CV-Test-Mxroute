@@ -1,7 +1,6 @@
-title: CV
+title: CV-Test-Mxroute
 description: "Developer's CV"
-url: ""
-baseurl: "/TemplateCV"
+baseurl: /CV-Test-Mxroute
 theme_skin: blue
 
 sass:
